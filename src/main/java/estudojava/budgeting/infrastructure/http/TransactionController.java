@@ -63,6 +63,7 @@ public class TransactionController {
         var userMessage = transcriptionModel.transcribe(file.getResource());
         var result = chatClient.prompt().user(userMessage).call().content();
 
+        assert result != null;
         byte[] audio = textToSpeechModel.call(result);
         var resource = new ByteArrayResource(audio);
 

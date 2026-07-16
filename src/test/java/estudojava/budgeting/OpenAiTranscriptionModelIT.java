@@ -4,6 +4,7 @@ import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -29,7 +30,10 @@ public class OpenAiTranscriptionModelIT {
     public void should_containExpectedKeywords_when_audioFilesAreProcessed(String fileName, @NonNull String expectedKeywords) {
         var recording = new ClassPathResource("audio/" + fileName);
 
-        var response = openAiTranscriptionModel.call(recording).toLowerCase();
+        var response = openAiTranscriptionModel.call(new AudioTranscriptionPrompt(recording))
+                .getResult()
+                .getOutput()
+                .toLowerCase();
 
         assertThat(expectedKeywords.split("\\|"))
                 .anySatisfy(expectedKeyword ->

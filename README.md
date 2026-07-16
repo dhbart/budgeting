@@ -35,7 +35,7 @@ The domain layer enforces its own invariants (a transaction id can't be null, an
 
 - Java 25
 - Spring Boot 4
-- Spring AI (OpenAI: chat, transcription, text-to-speech)
+- Spring AI 2.0.0 (OpenAI: chat, transcription, text-to-speech)
 - Spring Web
 - Spring Data JPA
 - Bean Validation
@@ -51,17 +51,20 @@ The domain layer enforces its own invariants (a transaction id can't be null, an
    export OPENAI_API_KEY="your-key"
    ```
 
-2. Start the database (Spring Boot's Docker Compose support will pick this up automatically):
-
-   ```bash
-   docker compose up -d
-   ```
-
-3. Run the application:
+2. Run the application:
 
    ```bash
    ./gradlew bootRun
    ```
+
+By default, Docker Compose auto-start is disabled with `spring.docker.compose.enabled=false`, so the app can run locally without Docker Desktop. Spring Boot will use the embedded H2 driver when no external datasource is configured.
+
+To run with MariaDB through Docker Compose, start Docker Desktop and either run:
+
+```bash
+docker compose up -d
+./gradlew bootRun --args='--spring.docker.compose.enabled=true'
+```
 
 The API will be available at `http://localhost:8080`.
 

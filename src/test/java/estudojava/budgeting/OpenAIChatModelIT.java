@@ -2,10 +2,9 @@ package estudojava.budgeting;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.OpenAiApi;
-import org.springframework.ai.openai.api.ResponseFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -16,22 +15,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class OpenAIChatModelIT {
 
     @Autowired
-    OpenAiApi openAiApi;
+    OpenAiChatModel openAiChatModel;
 
     @Test
     void should_receiveResponse_when_chatModelAi_IsCalled() {
         var options = OpenAiChatOptions.builder()
                 .model("gpt-4o-mini")
                 .temperature(0.8)
-                .responseFormat(ResponseFormat.builder().type(ResponseFormat.Type.TEXT).build())
+                .responseFormat(OpenAiChatModel.ResponseFormat.builder()
+                        .type(OpenAiChatModel.ResponseFormat.Type.TEXT)
+                        .build())
                 .build();
 
-        var chatModel = OpenAiChatModel.builder()
-                .openAiApi(openAiApi)
-                .defaultOptions(options)
-                .build();
-
-        var response = chatModel.call("Gere um registro de budgeting com data, descrição de gasto, valor em reais e local");
+        var response = openAiChatModel.call(new Prompt(
+                "Gere um registro de budgeting com data, descricao de gasto, valor em reais e local",
+                options));
 
         assertThat(response).isNotNull();
         System.out.println(response);

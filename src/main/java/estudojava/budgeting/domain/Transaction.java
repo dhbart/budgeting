@@ -5,10 +5,10 @@ import lombok.Getter;
 
 @Getter
 public class Transaction {
-    private TransactionId id;
-    private String description;
-    private long amount;
-    private Category category;
+    private final TransactionId id;
+    private final String description;
+    private final long amount;
+    private final Category category;
 
     public Transaction(TransactionId id, String description, long amount, Category category) {
         if (id == null) {
